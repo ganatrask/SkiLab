@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skilab"
+version = "0.1.0"
+description = "Ski-snow contact physics and skiing skills for any robot in Isaac Lab"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+dependencies = ["numpy", "torch", "warp-lang"]
+
+[project.entry-points."isaaclab.tasks"]
+skilab = "skilab.tasks"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["skilab*"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider -p no:anyio"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM"]
+ignore = ["E741", "N812", "UP018"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["skilab"]
